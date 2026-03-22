@@ -1,0 +1,245 @@
+<!-- <!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org"
+    xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+
+<head>
+    <title>Hello World!</title>
+</head>
+
+<body>
+    <h1 th:inline="text">Hello <span th:remove="tag" sec:authentication="name">thymeleaf</span>!</h1>
+    <form th:action="@{/logout}" method="post">
+        <input type="submit" value="Sign Out" />
+    </form>
+</body>
+
+</html> -->
+
+
+<!DOCTYPE html>
+
+<html class="dark" lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org"
+    xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Stitch | Secure Portal</title>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-background": "#e3e2e9",
+                        "inverse-on-surface": "#2f3035",
+                        "inverse-primary": "#5d5f5f",
+                        "outline-variant": "#444748",
+                        "surface-container-highest": "#34343a",
+                        "surface": "#121318",
+                        "inverse-surface": "#e3e2e9",
+                        "primary-container": "#e2e2e2",
+                        "surface-bright": "#38393e",
+                        "background": "#121318",
+                        "on-secondary-container": "#babcbd",
+                        "tertiary-container": "#e4e2e1",
+                        "on-primary-fixed-variant": "#454747",
+                        "surface-dim": "#121318",
+                        "error": "#ffb4ab",
+                        "on-surface": "#e3e2e9",
+                        "outline": "#8e9192",
+                        "surface-variant": "#34343a",
+                        "surface-tint": "#c6c6c7",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary": "#2e3132",
+                        "on-primary-fixed": "#1a1c1c",
+                        "secondary": "#c5c7c8",
+                        "on-tertiary": "#303030",
+                        "on-tertiary-container": "#656464",
+                        "on-primary-container": "#636565",
+                        "secondary-fixed": "#e1e3e4",
+                        "primary": "#ffffff",
+                        "primary-fixed-dim": "#c6c6c7",
+                        "surface-container-high": "#292a2f",
+                        "surface-container-lowest": "#0d0e13",
+                        "primary-fixed": "#e2e2e2",
+                        "secondary-fixed-dim": "#c5c7c8",
+                        "on-secondary-fixed-variant": "#454748",
+                        "error-container": "#93000a",
+                        "tertiary": "#ffffff",
+                        "on-primary": "#2f3131",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "surface-container-low": "#1a1b20",
+                        "surface-container": "#1e1f24",
+                        "tertiary-fixed": "#e4e2e1",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "secondary-container": "#494c4d",
+                        "on-surface-variant": "#c4c7c8",
+                        "on-error": "#690005",
+                        "on-secondary-fixed": "#191c1d",
+                        "tertiary-fixed-dim": "#c8c6c6"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .dot-grid {
+            background-image: radial-gradient(rgba(68, 71, 72, 0.2) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        .glass-card {
+            background: rgba(56, 57, 62, 0.6);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+    <!-- TopNavBar -->
+    <header class="w-full top-0 sticky z-50 bg-[#121318] dark:bg-[#121318]">
+        <nav class="flex justify-between items-center w-full px-8 py-6 max-w-[1440px] mx-auto">
+            <div class="text-2xl font-bold tracking-tighter text-white font-['Space_Grotesk']">Stitch</div>
+            <div
+                class="hidden md:flex items-center gap-8 font-['Space_Grotesk'] tracking-tight text-sm uppercase font-semibold">
+                <a class="text-gray-400 hover:text-white transition-colors" href="#">Home</a>
+                <a class="text-white border-b-2 border-white pb-1" href="#">Hello</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <!-- <button class="font-['Space_Grotesk'] tracking-tight text-sm uppercase font-semibold text-white px-6 py-2 hover:bg-[#292a2f] rounded-full transition-all duration-300 active:scale-95 active:opacity-80">
+                    Logout
+                </button> -->
+                <!-- <form th:action="@{/logout}" method="post">
+                    <input type="submit" value="Sign Out" class="font-['Space_Grotesk'] tracking-tight text-sm uppercase font-semibold text-white px-6 py-2 hover:bg-[#292a2f] rounded-full transition-all duration-300 active:scale-95 active:opacity-80 cursor-pointer"/>
+                </form> -->
+                <div class="mt-8 md:mt-0">
+                    <form th:action="@{/logout}" method="POST">
+                        <button
+                            class="group flex items-center gap-2 text-gray-500 hover:text-white transition-colors font-['Inter'] text-xs uppercase tracking-widest font-bold"
+                            type="submit">
+                            <span class="material-symbols-outlined text-sm">logout</span>
+                            Sign Out
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+        <div class="h-[1px] w-full bg-[#1a1b20]"></div>
+    </header>
+    <!-- Main Canvas -->
+    <main class="flex-grow dot-grid relative flex items-center justify-center px-6">
+        <div class="max-w-[1200px] w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Left Editorial Section -->
+            <div class="lg:col-span-7 py-20">
+                <div class="flex flex-col gap-2 mb-8">
+                    <span
+                        class="label-md font-semibold tracking-[0.2em] text-on-surface-variant uppercase text-xs">Authentication
+                        Successful</span>
+                    <div class="w-12 h-[2px] bg-primary"></div>
+                </div>
+                <h1 th:inline="text"
+                    class="font-headline font-bold text-[4.5rem] md:text-[6rem] leading-[0.9] tracking-tighter text-white mb-8">
+                    Hello <span th:remove="tag" sec:authentication="name" class="text-outline">thymeleaf!</span>!
+                </h1>
+                <p class="text-on-surface-variant text-lg max-w-lg font-light leading-relaxed mb-12">
+                    Access to the Stitch Monolithic Lab has been granted. You are currently viewing a secured editorial
+                    environment powered by Spring security protocols.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button
+                        class="bg-primary text-on-primary font-semibold px-8 py-4 rounded-full flex items-center gap-3 hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-300 group">
+                        Enter Dashboard
+                        <span
+                            class="material-symbols-outlined text-xl group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </button>
+                    <button
+                        class="bg-surface-container-high text-primary font-semibold px-8 py-4 rounded-full border border-outline-variant/15 hover:bg-surface-bright transition-colors">
+                        View Audit Log
+                    </button>
+                </div>
+            </div>
+            <!-- Right Visual Section (Bento Inspired) -->
+            <div class="lg:col-span-5 hidden lg:grid grid-cols-2 gap-4 h-[500px]">
+                <div
+                    class="bg-surface-container-low rounded-lg p-8 flex flex-col justify-end border border-outline-variant/15 overflow-hidden relative group">
+                    <div class="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-100 transition-opacity">
+                        <span class="material-symbols-outlined text-4xl">security</span>
+                    </div>
+                    <p class="text-xs text-on-surface-variant uppercase tracking-widest mb-2 font-bold">Protocol</p>
+                    <h3 class="font-headline text-xl text-white">Encrypted<br />Handshake</h3>
+                </div>
+                <div class="space-y-4">
+                    <div
+                        class="h-1/2 bg-surface-container-high rounded-lg p-8 flex flex-col justify-between border border-outline-variant/15">
+                        <span class="material-symbols-outlined text-white/50" data-weight="fill">token</span>
+                        <div class="space-y-1">
+                            <p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">Session
+                                Key</p>
+                            <p class="font-mono text-sm text-primary/80">STX-992-SEC</p>
+                        </div>
+                    </div>
+                    <div
+                        class="h-1/2 glass-card rounded-lg p-8 flex flex-col justify-between border border-outline-variant/15">
+                        <span class="material-symbols-outlined text-white/50">verified_user</span>
+                        <p class="font-headline text-lg leading-tight">Identity Verified at <br /><span
+                                class="text-on-surface-variant">09:42:01</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Background Signature Element -->
+        <div class="absolute bottom-10 right-10 opacity-5 pointer-events-none select-none">
+            <h2 class="font-headline font-extrabold text-[12rem] tracking-tighter">SECURE</h2>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer class="w-full border-t border-white/5 bg-[#121318] dark:bg-[#121318]">
+        <div
+            class="flex flex-col md:flex-row justify-between items-center w-full px-8 py-12 mt-auto max-w-[1440px] mx-auto">
+            <div class="flex flex-col items-center md:items-start gap-4">
+                <p class="font-['Inter'] text-xs tracking-wide text-gray-500">© 2024 Stitch Monolithic Lab</p>
+            </div>
+            <div class="flex gap-8 mt-6 md:mt-0 font-['Inter'] text-xs tracking-wide">
+                <a class="text-gray-500 hover:text-white transition-colors" href="#">Privacy</a>
+                <a class="text-gray-500 hover:text-white transition-colors" href="#">Terms</a>
+                <a class="text-gray-500 hover:text-white transition-colors" href="#">Security</a>
+            </div>
+            <!-- <div class="mt-8 md:mt-0">
+                <form action="/logout" method="POST">
+                    <button
+                        class="group flex items-center gap-2 text-gray-500 hover:text-white transition-colors font-['Inter'] text-xs uppercase tracking-widest font-bold"
+                        type="submit">
+                        <span class="material-symbols-outlined text-sm">logout</span>
+                        Sign Out
+                    </button>
+                </form>
+            </div> -->
+        </div>
+    </footer>
+</body>
+
+</html>
